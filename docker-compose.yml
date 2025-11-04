@@ -1,0 +1,15 @@
+version: '3.8'
+services:
+  nextjs-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: builder # Use the builder stage for development
+    ports:
+      - "3000:3000"
+    volumes:
+      - .:/app # Mount the entire project directory
+      - /app/node_modules # Isolate node_modules to avoid host conflicts
+    command: npm run dev # Run the development server
+    environment:
+      - NODE_ENV=development
